@@ -11,7 +11,7 @@ Hay un montón de plataformas que podrían ejecutar un chat y, actualmente, hay 
 
 Añadido a lo ya comentado, Node.js dispone de un gestor de paquetes denominado [npm](https://www.npmjs.com/), el cual nos da acceso a miles de módulos que acelerarán aún más el proceso de desarrollo.
 
-#### REST y WebSockets
+### REST y WebSockets
 
 El punto central de la aplicación a desarrollar es la comunicación en tiempo real entre los clientes y el servidor. Es por esto que en la misma usaremos una API RESTful que será consumida por los clientes y WebSockets, introducidos en HTML5, los cuales serán el mecanismo de comunicación usado por el panel del cliente (véase [4fun-client](https://github.com/davidmogar/4fun-client)).
 
