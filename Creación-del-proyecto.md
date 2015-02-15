@@ -2,7 +2,7 @@ Antes de comenzar a escribir código, es preciso crear el proyecto e instalar to
 
 ## Instalación de Node.js y creación del proyecto
 
-En este tutorial se hará uso de Ubuntu Server tanto para el servidor como para el cliente. Para instalar Node.js en el mismo deberemos ejecutar los siguientes comandos:
+En este tutorial se hará uso de [Ubuntu Server](http://www.ubuntu.com/download/server) tanto para alojar el servidor como el cliente. Para instalar Node.js en el mismo deberemos ejecutar los siguientes comandos:
 
 ```
 $ sudo apt-get update
