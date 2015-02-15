@@ -10,3 +10,11 @@ $ sudo apt-get update
 $ sudo apt-get upgrade
 $ sudo apt-get install nodejs
 ```
+
+Finalizada la instalación, procederemos a crear una carpeta para el proyecto e inicializar la misma con un fichero package.json que contendrá los datos de este. Afortunadamente Node.js dispone de un comando para facilitar el trabajo, el cual nos irá solitando la información necesaria para crear el fichero:
+
+```
+$ mkdir 4fun
+$ cd 4fun
+$ npm init
+```
