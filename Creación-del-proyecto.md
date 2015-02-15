@@ -1,0 +1,1 @@
+Antes de comenzar a escribir código, es preciso crear el proyecto e instalar todas las dependencias necesarias para que este funcione correctamente y nos permita acceder a las funcionalidades necesarias.
