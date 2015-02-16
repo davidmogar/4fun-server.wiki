@@ -1,6 +1,6 @@
 El servidor WebSocket será el encargado de gestionar la comunicación entre la aplicación del lado del servidor y el panel de jugadores (véase [4fun-client](https://github.com/davidmogar/4fun-client)). Mediante este, enviaremos a los clientes conectados todas las interacciones de los usuarios del chat con la API RESTful.
 
-## web-socket.js
+## websocket-server.js
 
 ``` javascript
 var ws = require('ws').Server;
