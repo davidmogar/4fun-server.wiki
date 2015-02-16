@@ -168,6 +168,8 @@ Al recibir la petición se genera un nuevo _token_ usando la librería importada
 Finalmente, se crea un JSON con la respuesta para el cliente y se envía mediante la función `res.send(answer)`.. En cuanto a la linea `self.callback(answer)`, dejaremos la misma para ser explicada más adelante.
 
 #### `GET /user/:token/move/:direction`
+La dirección de movimiento de un jugador se controlará por medio de esta ruta, la cual espera recibir un _token_ y una dirección valida.
+
 ``` javascript
 /**
  * Changes movement direction. Valid parameters are 'left', 'right',
@@ -191,7 +193,13 @@ this.server.get('/user/:token/move/:direction', function(req, res, next) {
 });
 ```
 
+La ruta para el control de la dirección del jugador es la primera en hacer uso de la función `managedTokenValidation` explicada con anterioridad. Explicaremos únicamente el código de su _callback_. Este, se encarga de comprobar que la dirección recibida como parámetro de la ruta es válida. De ser así genera y envía un JSON con los datos de la acción realizada así como el _token_ del usuario y la dirección solicitada.
+
+En caso de que la dirección no sea valida, se retornará un error `400` con un JSON asociado para informar del error.
+
 #### `GET /user/:token/stop`
+Mediante el uso de esta ruta, los clientes con un _token_ válido podrán solicitar que su personaje se detenga.
+
 ``` javascript
 /**
  * Stops the player movement.
@@ -207,7 +215,16 @@ this.server.get('/user/:token/stop', function(req, res, next) {
 });
 ```
 
+La ruta es relativamente sencilla. En su _callback_ únicamente se genera un mensaje de confirmación que contiene el nombre de la acción y el _token_ del cliente.
+
 #### `POST /user/:token/say`
+Está es la única ruta `post` del servidor y en la encargada de transmitir mensajes de los usuarios. Un ejemplo de llamada de esta ruta sería el siguiente:
+
+```
+ip:3000/user/2wssKDxDbTkwKq3Ur31jkOqEBfEXT6Vh/say?message=Hola
+```
+Como puede observarse, en este caso se espera que el mensaje se especifique mediante el parámetro opcional `?message=`.
+
 ``` javascript
 /**
  * Sends a message that will be displayed on the chat panel.
@@ -223,6 +240,8 @@ this.server.post('/user/:token/say', function(req, res, next) {
   });
 });
 ```
+
+El código de esta ruta es nuevamente muy sencillo pues solo requiere consultar los parámetros y generar un JSON de respuesta con la acción solicitada, el _token_ del cliente y el mensaje recibido.
 
 ### Código completo
 
