@@ -11,7 +11,7 @@ $ sudo apt-get upgrade
 $ sudo apt-get install nodejs
 ```
 
-Finalizada la instalación, procederemos a crear un directorio para el proyecto en el home y a inicializar el mismo con un fichero package.json que contendrá los datos de este. Afortunadamente Node.js dispone de un comando para facilitar el trabajo, el cual nos irá solicitando la información necesaria para crear el fichero:
+Finalizada la instalación, procederemos a crear un directorio para el proyecto en el home y a inicializar el mismo con un fichero `package.json` que contendrá los datos de este. Afortunadamente Node.js dispone de un comando para facilitar el trabajo, el cual nos irá solicitando la información necesaria para crear el fichero:
 
 ```
 $ cd ~/
