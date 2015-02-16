@@ -66,6 +66,73 @@ Una vez instalado, añadiremos la librería al principio del fichero `rest-serve
 ``` javascript
 var randtoken = require('rand-token');
 ```
+Con la libería importada, podremos generar _tokens_ usando la función `generate(length)`.
+
+La validación de los _tokens_ será llevada a cabo en las funciones `isValidToken` y `managedTokenValidation`. Esta validación consistirá en comprobar si el _token_ esta almacenado en el array de _tokens_ y, en caso contrario, devolver un mensaje de error informando del problema.
+
+La comprobación de existencia es muy sencilla ya que solo es necesario hacer uso de la función `indexOf`. A continuación se muestra el código de `isValidToken`:
+
+``` javascript
+/**
+ * Checks if a given token is valid (stored and active).
+ *
+ * @param {token} the token to be checked.
+ * @return wheter the received token is valid or not.
+ */
+RestServer.prototype.isValidToken = function(token) {
+  return this.tokens.indexOf(token) != -1;
+}
+```
+
+En cuanto a la función `managedTokenValidation`, esta será usada por tres de las rutas comentadas anteriormente. El código de la misma es el siguiente:
+
+``` javascript
+/**
+ * Performs token validation, returning a message error if not valid or
+ * executing a callback otherwise.
+ *
+ * @param {res} restify response.
+ * @param {req} restify request.
+ * @param {next} restify next.
+ * @param {callback} callback to be executed on success.
+ * @return result of next() execution.
+ */
+RestServer.prototype.managedTokenValidation =
+          function(req, res, next, callback) {
+  var token = req.params.token;
+
+  if (this.isValidToken(token)) {
+    callback();
+  } else {
+    res.send(400, { token: token, error: 'Token is invalid or has expired' });
+  }
+
+  return next();
+}
+```
+
+La función recibe los parámetros típicos de una ruta (`req`, `res` y `next`) y una callback que será ejecutada en el caso de que el _token_ sea válido. De no ser válido, se retorna un error `400` con un mensaje explicando el error ocurrido.
+
+### Definición de las rutas
+
+En el código de inicialización teníamos una linea en la que se invocaba a una función `createRoutes` aún no definida. Esta será la encargada de definir todas las rutas de la aplicación y el código de manejo de petición de cada una de ellas. Empecemos por el esqueleto básico de la función:
+
+``` javascript
+RestServer.prototype.createRoutes = function() {
+  var self = this;
+
+}
+```
+
+Estas líneas únicamente definen el nombre de la función y una variable `self`para guardar el contexto del objeto, ya que necesitaremos acceder a él desde las _callback_ de las rutas.
+
+En los siguientes subapartados se muestra el código para la definición de las rutas, el cual debe ser incluido tras la declaración de la variable `self`. Como paso previo se muestra la función 
+
+#### `GET /user/:name`
+
+#### `GET /user/:token/move/:direction`
+#### `GET /user/:token/move/:direction`
+#### `GET /user/:token/move/:direction`
 
 ### Código completo
 
