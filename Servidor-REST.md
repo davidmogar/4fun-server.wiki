@@ -49,6 +49,24 @@ Seguidamente creamos el servidor de Restify, aunque este estará inactivo hasta 
 * **Body parser**: _Parsea_ el cuerpo de la petición HTTP.
 * **CORS (Cross Origin Resource Sharing)**: Permite atender peticiones cuya dirección de origen sea la misma que la del servidor.
 
+### Creación y validación de _tokens_
+Antes de continuar dedicaremos este apartado a los _tokens_. Estos no son más que cadenas alfanuméricas que representan a un único usuario. Estas cadenas serán generadas en cada petición de conexión y solicitadas en el resto de peticiones. En el caso de que el _token_ no sea válido o que este haya caducado, la petición será rechazada.
+
+Pero... ¿Cómo creamos los tokens?
+
+Para crear una cadena aleatoria haremos uso de un módulo de Node.js el cual instalaremos mediante el siguiente comando:
+
+```
+$ cd ~/4fun && sudo npm install rand-token --save
+```
+
+Nótese que la primera parte del comando nos mueve a la raíz del proyecto ya que aprovecharemos para actualizar automáticamente el fichero `package.json`.
+
+Una vez instalado, añadiremos la librería al principio del fichero `rest-server.js` para poder hacer uso de ella:
+``` javascript
+var randtoken = require('rand-token');
+```
+
 ### Código completo
 
 A continuación se puede ver el código completo del servidor REST:
