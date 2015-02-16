@@ -1,8 +1,8 @@
-En el proceso de creación del proyecto comentamos que uno de puntos más importantes era el punto de entrada a nuestra aplicación. Es frecuente encontrar proyectos de Node.js en el que este es el único fichero y, además, contiene cientos de lineas de código. En nuestro caso, nuestro punto de entrada será muy sencillo pues la lógica de la aplicación residirá en otro fichero.
+En el proceso de creación del proyecto comentamos que uno de puntos más importantes era el punto de entrada a nuestra aplicación. Es frecuente encontrar proyectos de Node.js en el que este es el único fichero y, además, contiene cientos de lineas de código. En nuestro caso, nuestro punto de entrada será muy sencillo, pues la lógica de la aplicación residirá en otro fichero.
 
 ## Index.js
 
-Anteriormente definimos que nuestro punto de entrada a la aplicación sería el fichero `index.js`. Crearemos el mismo con nuestro editor de textos preferido. En nuestro caso usaremos [vim](http://www.vim.org/). Ejecutaremos el siguiente comando en el directorio `lib` de nuestra aplicación:
+Anteriormente definimos que nuestro punto de entrada a la aplicación sería el fichero `index.js`. Crearemos el mismo con nuestro editor de textos preferido (en nuestro caso usaremos [vim](http://www.vim.org/)). Ejecutaremos el siguiente comando en el directorio `lib` de la aplicación:
 
 ```
 $ vim index.js
