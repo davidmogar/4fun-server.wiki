@@ -18,3 +18,18 @@ $ mkdir 4fun
 $ cd 4fun
 $ npm init
 ```
+
+El último comando nos solicitará la siguiente información:
+
+```
+name: (4fun)
+version: (0.0.0)
+description:
+entry point: (index.js)
+test command:
+git repository:
+keywords:
+license: (BSD-2-Clause)
+```
+
+De los campos anteriores, el más importante es `entry point` pues será el punto de entrada de nuestra aplicación. Dejaremos los valores por defecto para no confundirnos durante el transcurso del tutorial.
