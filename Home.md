@@ -1,4 +1,4 @@
-Welcome to the 4fun-server wiki!
+Bienvenido al wiki de 4fun-server. Los siguientes enlaces te redirigirán a los diferentes apartados de un tutorial creado para mostrar como desarrollar un servicio de chat similar a [4fun-server](https://github.com/davidmogar/4fun-server) mediante Node.js.
 
 [![Node.js logo](http://davidmogar.com/uploads/github/4fun/wiki/nodejs.png)](https://github.com/davidmogar/4fun-server/wiki/Introducci%C3%B3n)
 [![Ubuntu logo](http://davidmogar.com/uploads/github/4fun/wiki/ubuntu.png)](https://github.com/davidmogar/4fun-server/wiki/Creaci%C3%B3n-del-proyecto)
