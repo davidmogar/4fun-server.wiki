@@ -13,7 +13,7 @@ Antes de definir las rutas, al igual que en la definición del servidor WebSocke
 $ vim rest-server.js
 ```
 
-La primera linea de este fichero cargará la librería restify, la cual nos permitirá definir las rutas comentadas anteriormente. Lo haremos de la siguiente manera:
+La primera linea de este fichero cargará la librería [Restify](https://www.npmjs.com/package/restify), la cual nos permitirá definir las rutas comentadas anteriormente. Lo haremos de la siguiente manera:
 
 ``` javascript
 var restify = require('restify');
