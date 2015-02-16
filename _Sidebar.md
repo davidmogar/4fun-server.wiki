@@ -3,6 +3,3 @@
 * [Introducción](https://github.com/davidmogar/4fun-server/wiki/Introducci%C3%B3n)
 * [Creación del proyecto](https://github.com/davidmogar/4fun-server/wiki/Creaci%C3%B3n-del-proyecto)
 * [Punto de entrada](https://github.com/davidmogar/4fun-server/wiki/Punto-de-entrada)
-* Servidores
-  * WebSocket
-  * Rest
