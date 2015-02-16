@@ -18,3 +18,206 @@ La primera linea de este fichero cargará la librería restify, la cual nos perm
 ``` javascript
 var restify = require('restify');
 ```
+
+Una vez incluida, comenzaremos a definir el objeto, así como las variables necesarias para su correcto funcionamiento, mediante el siguiente fragmento de código:
+
+``` javascript
+var REST_PORT = 3000;
+
+var RestServer = function(callback) {
+  this.tokens = [];
+
+  this.server = restify.createServer();
+
+  this.server.use(restify.acceptParser(this.server.acceptable));
+  this.server.use(restify.queryParser());
+  this.server.use(restify.bodyParser());
+
+  /* Enable cross-origin */
+  this.server.use(restify.CORS());
+  this.server.use(restify.fullResponse());
+
+  this.createRoutes();
+}
+```
+
+Analicemos paso a paso el mismo. La primera linea de las añadidas define el puerto al cual deberán conectarse los clientes al realizar cada petición. En nuestro caso usamos el puerto 3000, uno de los puertos usados frecuentemente en aplicaciones Node.js. Tras esto comenzamos la definición del objeto, siendo la primera línea ejecutada durante la inicialización la encargada de crear un array para almacenar los _tokens_ de los clientes.
+
+Seguidamente creamos el servidor de Restify, aunque este estará inactivo hasta que lo arranquemos manualmente. Tras su creación definimos algunas propiedades del mismo. Estas se definen brevemente a continuación:
+* **Accept parser**: _Parsea_ la cabecera `Accept` de la petición y se asegura de que el servidor puede responder a la petición del cliente. De no ser así devuelve un error `406`.
+* **Query parser**: _Parsea_ los parametros de la _query_ para que estos estén disponibles a través de `req.query`.
+* **Body parser**: _Parsea_ el cuerpo de la petición HTTP.
+* **CORS (Cross Origin Resource Sharing)**: Permite atender peticiones cuya dirección de origen sea la misma que la del servidor.
+
+### Código completo
+
+A continuación se puede ver el código completo del servidor REST:
+
+``` javascript
+var randtoken = require('rand-token');
+var restify = require('restify');
+
+var RestServer = function(callback) {
+  this.tokens = [];
+
+  this.server = restify.createServer();
+
+  this.server.use(restify.acceptParser(this.server.acceptable));
+  this.server.use(restify.queryParser());
+  this.server.use(restify.bodyParser());
+
+  /* Enable cross-origin */
+  this.server.use(restify.CORS());
+  this.server.use(restify.fullResponse());
+
+  this.createRoutes();
+}
+
+RestServer.prototype.createRoutes = function() {
+  var self = this;
+
+  /**
+   * Request a token. Must be the first call to use the other routes.
+   */
+  this.server.get('/user/:name', function(req, res, next) {
+    var name = req.params.name;
+    var token = randtoken.generate(32); /* Generate a new token */
+
+    /* Save user token */
+    self.tokens.push(token);
+
+    /* Set timeout for the token. Will be valid for 3600 seconds */
+    setTimeout(function() { self.removeToken(token); }, 3600000);
+
+    var answer = { action: 'connect', name: name, token: token, expiresIn: 3600};
+    res.send(answer);
+    self.callback(answer);
+
+    return next();
+  });
+
+  /**
+   * Changes movement direction. Valid parameters are 'left', 'right', 'up' and 'down'.
+   * Any other direction parameter will be ignored.
+   */
+  this.server.get('/user/:token/move/:direction', function(req, res, next) {
+    var token = req.params.token;
+    var direction = req.params.direction;
+
+    return self.managedTokenValidation(req, res, next, function() {
+      if (isValidDirection(direction)) {
+        var answer = { token: token, action: 'move', direction: direction };
+        res.send(answer);
+        self.callback(answer);
+      } else {
+        res.send(400, { token: token, error: 'That is not a valid direction. Directions supported are 'down', 'left', 'right', 'up'') });
+      }
+    });
+  });
+
+  /**
+   * Sends a message that will be displayed on the chat panel.
+   */
+  this.server.post('/user/:token/say', function(req, res, next) {
+    var token = req.params.token;
+    var message = req.params.message;
+
+    return self.managedTokenValidation(req, res, next, function() {
+      var answer = { token: token, action: 'say', message: message };
+      res.send(answer);
+      self.callback(answer);
+    });
+  });
+
+  /**
+   * Stops the player movement.
+   */
+  this.server.get('/user/:token/stop', function(req, res, next) {
+    var token = req.params.token;
+
+    return self.managedTokenValidation(req, res, next, function() {
+      var answer = { token: token, action: 'stop' };
+      res.send(answer);
+      self.callback(answer);
+    });
+  });
+}
+
+/**
+ * Sets an action callback that will be executed every time a
+ * new request is received.
+ *
+ * @param {callback} callback to be executed on request.
+ */
+RestServer.prototype.setActionCallback = function(callback) {
+  this.callback = callback;
+}
+
+/**
+ * Starts the server using values from the config file.
+ */
+RestServer.prototype.start = function() {
+  var port = config.get('servers.rest.port');
+
+  this.server.listen(port, function() {
+    console.log('Rest server listening on port %d', port);
+  });
+}
+
+/**
+ * If exists, remove the token received from the array of tokens.
+ *
+ * @param {token} token to be removed.
+ */
+RestServer.prototype.removeToken = function(token) {
+  var index = tokens.indexOf(token);
+
+  if (index != -1) {
+    tokens.splice(index, 1);
+  }
+}
+
+/**
+ * Checks if a given token is valid (stored and active).
+ *
+ * @param {token} the token to be checked.
+ * @return wheter the received token is valid or not.
+ */
+RestServer.prototype.isValidToken = function(token) {
+  return this.tokens.indexOf(token) != -1;
+}
+
+/**
+ * Performs token validation, returning a message error if not valid or
+ * executing a callback otherwise.
+ *
+ * @param {res} restify response.
+ * @param {req} restify request.
+ * @param {next} restify next.
+ * @param {callback} callback to be executed on success.
+ * @return result of next() execution.
+ */
+RestServer.prototype.managedTokenValidation = function(req, res, next, callback) {
+  var token = req.params.token;
+
+  if (this.isValidToken(token)) {
+    callback();
+  } else {
+    res.send(400, { token: token, error: 'Token is invalid or has expired' });
+  }
+
+  return next();
+}
+
+module.exports = RestServer;
+
+/**
+ * Checks if a given direction value is valid.
+ *
+ * @param {direction} the direction value to be checked.
+ * @return whether the received direction is valid or not.
+ */
+function isValidDirection(direction) {
+  return ['down', 'left', 'right', 'up'].indexOf(direction) != -1;
+}
+```
