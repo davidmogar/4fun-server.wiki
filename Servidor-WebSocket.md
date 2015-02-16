@@ -3,7 +3,7 @@ El servidor WebSocket será el encargado de gestionar la comunicación entre la 
 ## websocket-server.js
 ![Node.js logo](http://davidmogar.com/uploads/github/4fun/wiki/websockets.png)
 
-Para comenzar a trabajar sobre el servidor WebSocket crearemos su fichero e incluiremos la dependencia a la librería que nos suministrará la funcionalidad básica para enviar información a los clientes. Crearemos el fichero desde la carpeta `lib` usando nuestro editor de textos preferido (en nuestro caso usaremos [vim](http://www.vim.org/):
+Para comenzar a trabajar sobre el servidor WebSocket crearemos su fichero e incluiremos la dependencia a la librería que nos suministrará la funcionalidad básica para enviar información a los clientes. Crearemos el fichero desde la carpeta `lib` usando nuestro editor de textos preferido (en nuestro caso usaremos [vim](http://www.vim.org/)):
 
 ```
 $ vim websocket-server.js
