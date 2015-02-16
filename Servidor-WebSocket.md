@@ -94,6 +94,12 @@ Si nos fijamos en el código, podemos ver como definimos el evento `connection` 
 
 Las partes más complicadas de entender de esta porción de código son las variables usadas en la función `log` y la función `splice` en sí misma. Las primeras, `ws.upgradeReq.connection.remoteAddress` y `ws.upgradeReq.connection._peername.address` devuelven exactamente el mismo resultado, la dirección IP del cliente, aunque no se pueden usar indistintamente pues dependen del evento recibido. En el caso de la función `splice`, esta es usada para eliminar un único elemento desde la posición ocupada por el socket del cliente. Así conseguimos actualizar el array de clientes eliminando los sockets que no deseamos conservar por error o desconexión.
 
+Para finalizar, añadiremos la siguiente linea al final del fichero para exportar este objeto y poder usarlo en otros ficheros:
+
+``` javascript
+module.exports = WebSocketServer;
+```
+
 ### Código completo
 
 A continuación se puede ver el código completo de éste fichero.
