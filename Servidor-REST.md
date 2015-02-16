@@ -128,7 +128,19 @@ Estas líneas únicamente definen el nombre de la función y una variable `self`
 
 En los siguientes subapartados se muestra el código para la definición de las rutas, el cual debe ser incluido tras la declaración de la variable `self`.
 
-#### `GET /user/:token/move/:direction`
+#### `GET /user/:name`
+Esta será la primera ruta a la que deberá acceder un usuario, pues en ella se crea y almacena el _token_ asociado al mismo. El código usa la siguiente estructura para definir la ruta:
+
+``` javascript
+server.method('route', callback)
+```
+
+El método de la ruta debe ser `get`, `post`, `put` o `del`. En cuanto a la ruta, esta será el _path_ al que accederá el usuario, conteniendo la misma la definición de los parámetros esperados. En el caso que nos ocupa, la ruta es `/user/:name`. Los dos puntos precediendo al `name` indican que esperamos un parámetro con este nombre.
+
+Por último, y quizás la parte más importante, está la _callback_, la cual es una función que será ejecutada al recibir una petición sobre esta ruta.
+
+A continuación se puede ver el código que define la ruta para la conexión y obtención del _token_:
+
 ``` javascript
 /**
  * Request a token. Must be the first call to use the other routes.
@@ -150,6 +162,10 @@ this.server.get('/user/:name', function(req, res, next) {
   return next();
 });
 ```
+
+Al recibir la petición se genera un nuevo _token_ usando la librería importada anteriormente y seguidamente se almacena en la lista de _tokens_. Añadido a esto, se define un _timeout_, el cual ejecutará una función encargada de eliminar el _token_ de la lista transcurridos transcurridos 3600 segundos.
+
+Finalmente, se crea un JSON con la respuesta para el cliente y se envía mediante la función `res.send(answer)`.. En cuanto a la linea `self.callback(answer)`, dejaremos la misma para ser explicada más adelante.
 
 #### `GET /user/:token/move/:direction`
 ``` javascript
@@ -175,7 +191,7 @@ this.server.get('/user/:token/move/:direction', function(req, res, next) {
 });
 ```
 
-#### `GET /user/:token/move/:direction`
+#### `GET /user/:token/stop`
 ``` javascript
 /**
  * Stops the player movement.
@@ -191,7 +207,7 @@ this.server.get('/user/:token/stop', function(req, res, next) {
 });
 ```
 
-#### `GET /user/:name`
+#### `POST /user/:token/say`
 ``` javascript
 /**
  * Sends a message that will be displayed on the chat panel.
