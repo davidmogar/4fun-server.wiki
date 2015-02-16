@@ -199,7 +199,8 @@ RestServer.prototype.isValidToken = function(token) {
  * @param {callback} callback to be executed on success.
  * @return result of next() execution.
  */
-RestServer.prototype.managedTokenValidation = function(req, res, next, callback) {
+RestServer.prototype.managedTokenValidation =
+          function(req, res, next, callback) {
   var token = req.params.token;
 
   if (this.isValidToken(token)) {
