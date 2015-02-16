@@ -24,7 +24,7 @@ var WebSocketServer = function() {
   this.clients = [];
 }
 ```
-Como se puede ver, dentro de la inicialización de este objeto definimos un array `clients`, el cual almacenará los sockets de todos los clientes que se conecten, para poder comunicarnos con ellos cuando sea necesario.
+Como se puede ver, dentro de la inicialización de este objeto definimos un _array_ `clients`, el cual almacenará los sockets de todos los clientes que se conecten, para poder comunicarnos con ellos cuando sea necesario.
 
 ### Callback `notifyClients`
 Uno de los requisitos que tiene el servidor es notificar a los clientes de WebSocket sobre cualquier petición realizada a la API RESTful. Para ello definiremos la siguiente función:
@@ -42,7 +42,7 @@ WebSocketServer.prototype.notifyClients = function(data) {
 }
 ```
 
-Esta función recibe como parámetro un objeto JSON, el cual es convertido a `String` y enviado a cada uno de los clientes almacenados en el array que definimos anteriormente.
+Esta función recibe como parámetro un objeto JSON, el cual es convertido a `String` y enviado a cada uno de los clientes almacenados en el _array_ que definimos anteriormente.
 
 En el apartado destinado al servidor REST mostraremos como asignar esta función y como invocarla por cada petición.
 
@@ -90,9 +90,9 @@ this.wss.on('connection', function(ws) {
   });
 ```
 
-Si nos fijamos en el código, podemos ver como definimos el evento `connection` sobre el servidor, pasándole como parámetro una función. Dicha función es invocada cada vez que un nuevo cliente se conecta, y nos suministra el socket que, posteriormente, guardamos en nuestro array `clients`. Una vez almacenado, definimos los eventos `close`y `error` sobre el socket recibido.
+Si nos fijamos en el código, podemos ver como definimos el evento `connection` sobre el servidor, pasándole como parámetro una función. Dicha función es invocada cada vez que un nuevo cliente se conecta, y nos suministra el socket que, posteriormente, guardamos en nuestro _array_ `clients`. Una vez almacenado, definimos los eventos `close`y `error` sobre el socket recibido.
 
-Las partes más complicadas de entender de esta porción de código son las variables usadas en la función `log` y la función `splice` en sí misma. Las primeras, `ws.upgradeReq.connection.remoteAddress` y `ws.upgradeReq.connection._peername.address` devuelven exactamente el mismo resultado, la dirección IP del cliente, aunque no se pueden usar indistintamente pues dependen del evento recibido. En el caso de la función `splice`, esta es usada para eliminar un único elemento desde la posición ocupada por el socket del cliente. Así conseguimos actualizar el array de clientes eliminando los sockets que no deseamos conservar por error o desconexión.
+Las partes más complicadas de entender de esta porción de código son las variables usadas en la función `log` y la función `splice` en sí misma. Las primeras, `ws.upgradeReq.connection.remoteAddress` y `ws.upgradeReq.connection._peername.address` devuelven exactamente el mismo resultado, la dirección IP del cliente, aunque no se pueden usar indistintamente pues dependen del evento recibido. En el caso de la función `splice`, esta es usada para eliminar un único elemento desde la posición ocupada por el socket del cliente. Así conseguimos actualizar el _array_ de clientes eliminando los sockets que no deseamos conservar por error o desconexión.
 
 Para finalizar, añadiremos la siguiente linea al final del fichero para exportar este objeto y poder usarlo en otros ficheros:
 
