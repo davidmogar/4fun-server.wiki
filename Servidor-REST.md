@@ -15,6 +15,6 @@ $ vim rest-server.js
 
 La primera linea de este fichero cargará la librería restify, la cual nos permitirá definir las rutas comentadas anteriormente. Lo haremos de la siguiente manera:
 
-```
+``` javascript
 var restify = require('restify');
 ```
