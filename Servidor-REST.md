@@ -97,8 +97,8 @@ RestServer.prototype.createRoutes = function() {
   });
 
   /**
-   * Changes movement direction. Valid parameters are 'left', 'right', 'up' and 'down'.
-   * Any other direction parameter will be ignored.
+   * Changes movement direction. Valid parameters are 'left', 'right',
+   * 'up' and 'down'. Any other direction parameter will be ignored.
    */
   this.server.get('/user/:token/move/:direction', function(req, res, next) {
     var token = req.params.token;
@@ -110,7 +110,8 @@ RestServer.prototype.createRoutes = function() {
         res.send(answer);
         self.callback(answer);
       } else {
-        res.send(400, { token: token, error: 'That is not a valid direction. Directions supported are 'down', 'left', 'right', 'up'') });
+        res.send(400, { token: token, error: 'That is not a valid' +
+                ' direction. Directions supported are 'down', 'left', 'right', 'up'') });
       }
     });
   });
