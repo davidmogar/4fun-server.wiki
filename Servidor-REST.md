@@ -57,6 +57,8 @@ A continuación se puede ver el código completo del servidor REST:
 var randtoken = require('rand-token');
 var restify = require('restify');
 
+var REST_PORT = 3000;
+
 var RestServer = function(callback) {
   this.tokens = [];
 
@@ -156,13 +158,11 @@ RestServer.prototype.setActionCallback = function(callback) {
 }
 
 /**
- * Starts the server using values from the config file.
+ * Starts the server using the specified port.
  */
 RestServer.prototype.start = function() {
-  var port = config.get('servers.rest.port');
-
-  this.server.listen(port, function() {
-    console.log('Rest server listening on port %d', port);
+  this.server.listen(REST_PORT, function() {
+    console.log('Rest server listening on port %d', REST_PORT);
   });
 }
 
