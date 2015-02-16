@@ -37,7 +37,7 @@ De los campos anteriores, el más importante es `entry point` pues será el punt
 
 ## Instalación de dependencias
 
-Como comentamos en el apartado anterior, usaremos dos dependencias en el proyecto: Restify y ws. Para poder hacer uso de ellas en Node.js, es necesario descargarlas. Además, como paso añadido, aprovecharemos para definir estas nuevas dependencias en el fichero que acabamos de crear. Haremos todo esto con los dos siguientes comandos:
+Como comentamos en el apartado anterior, usaremos dos dependencias en el proyecto: [Restify](https://www.npmjs.com/package/restify) y [ws](https://www.npmjs.com/package/ws). Para poder hacer uso de ellas en Node.js, es necesario descargarlas. Además, como paso añadido, aprovecharemos para definir estas nuevas dependencias en el fichero que acabamos de crear. Haremos todo esto con los dos siguientes comandos:
 
 ```
 $ sudo npm install restify --save
