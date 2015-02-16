@@ -126,13 +126,87 @@ RestServer.prototype.createRoutes = function() {
 
 Estas líneas únicamente definen el nombre de la función y una variable `self`para guardar el contexto del objeto, ya que necesitaremos acceder a él desde las _callback_ de las rutas.
 
-En los siguientes subapartados se muestra el código para la definición de las rutas, el cual debe ser incluido tras la declaración de la variable `self`. Como paso previo se muestra la función 
+En los siguientes subapartados se muestra el código para la definición de las rutas, el cual debe ser incluido tras la declaración de la variable `self`.
+
+#### `GET /user/:token/move/:direction`
+``` javascript
+/**
+ * Request a token. Must be the first call to use the other routes.
+ */
+this.server.get('/user/:name', function(req, res, next) {
+  var name = req.params.name;
+  var token = randtoken.generate(32); /* Generate a new token */
+
+  /* Save user token */
+  self.tokens.push(token);
+
+  /* Set timeout for the token. Will be valid for 3600 seconds */
+  setTimeout(function() { self.removeToken(token); }, 3600000);
+
+  var answer = { action: 'connect', name: name, token: token, expiresIn: 3600};
+  res.send(answer);
+  self.callback(answer);
+
+  return next();
+});
+```
+
+#### `GET /user/:token/move/:direction`
+``` javascript
+/**
+ * Changes movement direction. Valid parameters are 'left', 'right',
+ * 'up' and 'down'. Any other direction parameter will be ignored.
+ */
+this.server.get('/user/:token/move/:direction', function(req, res, next) {
+  var token = req.params.token;
+  var direction = req.params.direction;
+
+  return self.managedTokenValidation(req, res, next, function() {
+    if (isValidDirection(direction)) {
+      var answer = { token: token, action: 'move', direction: direction };
+      res.send(answer);
+      self.callback(answer);
+    } else {
+      res.send(400, { token: token, error: "That is not a valid" +
+              " direction. Directions supported are" + 
+              " 'down', 'left', 'right', 'up'" });
+    }
+  });
+});
+```
+
+#### `GET /user/:token/move/:direction`
+``` javascript
+/**
+ * Stops the player movement.
+ */
+this.server.get('/user/:token/stop', function(req, res, next) {
+  var token = req.params.token;
+
+  return self.managedTokenValidation(req, res, next, function() {
+    var answer = { token: token, action: 'stop' };
+    res.send(answer);
+    self.callback(answer);
+  });
+});
+```
 
 #### `GET /user/:name`
+``` javascript
+/**
+ * Sends a message that will be displayed on the chat panel.
+ */
+this.server.post('/user/:token/say', function(req, res, next) {
+  var token = req.params.token;
+  var message = req.params.message;
 
-#### `GET /user/:token/move/:direction`
-#### `GET /user/:token/move/:direction`
-#### `GET /user/:token/move/:direction`
+  return self.managedTokenValidation(req, res, next, function() {
+    var answer = { token: token, action: 'say', message: message };
+    res.send(answer);
+    self.callback(answer);
+  });
+});
+```
 
 ### Código completo
 
