@@ -110,8 +110,9 @@ RestServer.prototype.createRoutes = function() {
         res.send(answer);
         self.callback(answer);
       } else {
-        res.send(400, { token: token, error: 'That is not a valid' +
-                ' direction. Directions supported are 'down', 'left', 'right', 'up'') });
+        res.send(400, { token: token, error: "That is not a valid" +
+                " direction. Directions supported are" + 
+                " 'down', 'left', 'right', 'up'" });
       }
     });
   });
