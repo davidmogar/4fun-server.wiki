@@ -18,7 +18,8 @@ WebSocketServer.prototype.start = function() {
   });
 
   this.wss.on('connection', function(ws) {
-    console.log('Websocket client connection from %s', ws.upgradeReq.connection.remoteAddress);
+    console.log('Websocket client connection from %s',
+            ws.upgradeReq.connection.remoteAddress);
 
     /* Store the client for future use */
     self.clients.push(ws);
