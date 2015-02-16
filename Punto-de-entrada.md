@@ -29,3 +29,5 @@ wsServer.start();
 restServer.setActionCallback(wsServer.notifyClients.bind(wsServer));
 wsServer.notifyClients();
 ```
+
+En este código requerimos los dos ficheros definidos anteriormente para, a continuación, crear una instancia de ellos y lanzar el servicio mediante la función `start()` de cada uno de ellos. Finalmente definimos la callback en el servidor REST, asignándolo la función de notificación del servidor WebSocket. De esta manera, cada petición REST válida será notificada a los clientes del servidor WebSocket.
