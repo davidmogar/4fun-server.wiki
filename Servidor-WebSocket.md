@@ -1,7 +1,7 @@
 El servidor WebSocket será el encargado de gestionar la comunicación entre la aplicación del lado del servidor y el panel de jugadores (véase [4fun-client](https://github.com/davidmogar/4fun-client)). Mediante este enviaremos a los clientes conectados todas las interacciones de los usuarios del chat con la API RESTful.
 
 ## websocket-server.js
-![Node.js logo](http://davidmogar.com/uploads/github/4fun/wiki/websockets.png)
+![WebSockets logo](http://davidmogar.com/uploads/github/4fun/wiki/websockets.png)
 
 Para comenzar a trabajar sobre el servidor WebSocket crearemos su fichero e incluiremos la dependencia a la librería que nos suministrará la funcionalidad básica para enviar información a los clientes. Crearemos el fichero desde la carpeta `lib` usando nuestro editor de textos preferido (en nuestro caso usaremos [vim](http://www.vim.org/)):
 
