@@ -41,7 +41,7 @@ var RestServer = function(callback) {
 }
 ```
 
-Analicemos paso a paso el mismo. La primera linea de las añadidas define el puerto al cual deberán conectarse los clientes al realizar cada petición. En nuestro caso usamos el puerto 3000, uno de los puertos usados frecuentemente en aplicaciones Node.js. Tras esto comenzamos la definición del objeto, siendo la primera línea ejecutada durante la inicialización la encargada de crear un _array_ para almacenar los _tokens_ de los clientes.
+Analicemos paso a paso el mismo. La primera línea de las añadidas define el puerto al cual deberán conectarse los clientes al realizar cada petición. En nuestro caso usamos el puerto 3000, uno de los puertos usados frecuentemente en aplicaciones Node.js. Tras esto comenzamos la definición del objeto, siendo la primera línea ejecutada durante la inicialización la encargada de crear un _array_ para almacenar los _tokens_ de los clientes.
 
 Seguidamente creamos el servidor de Restify, aunque este estará inactivo hasta que lo arranquemos manualmente. Tras su creación definimos algunas propiedades del mismo. Estas se definen brevemente a continuación:
 * **Accept parser**: _Parsea_ la cabecera `Accept` de la petición y se asegura de que el servidor puede responder a la petición del cliente. De no ser así devuelve un error `406`.
