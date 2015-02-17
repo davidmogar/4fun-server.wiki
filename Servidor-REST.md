@@ -41,7 +41,7 @@ var RestServer = function(callback) {
 }
 ```
 
-Analicemos paso a paso el mismo. La primera linea de las añadidas define el puerto al cual deberán conectarse los clientes al realizar cada petición. En nuestro caso usamos el puerto 3000, uno de los puertos usados frecuentemente en aplicaciones Node.js. Tras esto comenzamos la definición del objeto, siendo la primera línea ejecutada durante la inicialización la encargada de crear un array para almacenar los _tokens_ de los clientes.
+Analicemos paso a paso el mismo. La primera linea de las añadidas define el puerto al cual deberán conectarse los clientes al realizar cada petición. En nuestro caso usamos el puerto 3000, uno de los puertos usados frecuentemente en aplicaciones Node.js. Tras esto comenzamos la definición del objeto, siendo la primera línea ejecutada durante la inicialización la encargada de crear un _array_ para almacenar los _tokens_ de los clientes.
 
 Seguidamente creamos el servidor de Restify, aunque este estará inactivo hasta que lo arranquemos manualmente. Tras su creación definimos algunas propiedades del mismo. Estas se definen brevemente a continuación:
 * **Accept parser**: _Parsea_ la cabecera `Accept` de la petición y se asegura de que el servidor puede responder a la petición del cliente. De no ser así devuelve un error `406`.
@@ -68,7 +68,7 @@ var randtoken = require('rand-token');
 ```
 Con la libería importada, podremos generar _tokens_ usando la función `generate(length)`.
 
-La validación de los _tokens_ será llevada a cabo en las funciones `isValidToken` y `managedTokenValidation`. Esta validación consistirá en comprobar si el _token_ esta almacenado en el array de _tokens_ y, en caso contrario, devolver un mensaje de error informando del problema.
+La validación de los _tokens_ será llevada a cabo en las funciones `isValidToken` y `managedTokenValidation`. Esta validación consistirá en comprobar si el _token_ esta almacenado en el _array_ de _tokens_ y, en caso contrario, devolver un mensaje de error informando del problema.
 
 La comprobación de existencia es muy sencilla ya que solo es necesario hacer uso de la función `indexOf`. A continuación se muestra el código de `isValidToken`:
 
@@ -242,6 +242,75 @@ this.server.post('/user/:token/say', function(req, res, next) {
 ```
 
 El código de esta ruta es nuevamente muy sencillo pues solo requiere consultar los parámetros y generar un JSON de respuesta con la acción solicitada, el _token_ del cliente y el mensaje recibido.
+
+### Eliminación de un _token_
+Como se mostró anteriormente, transcurridos 3600 segundos desde la creación de un _token_, éste debe ser eliminado del _array_ de _tokens_. Para hacer esto, definimos la siguiente función:
+
+``` javascript
+RestServer.prototype.removeToken = function(token) {
+  var index = tokens.indexOf(token);
+
+  if (index != -1) {
+    tokens.splice(index, 1);
+  }
+}
+````
+
+La misma únicamente busca la posición del `token` recibido como parámetro y, de existir, lo elimina mediante la función `splice`.
+
+### Action callback
+Anteriormente vimos como todas las rutas tenían una llamada a una función `callback`. Esta es asignada mediante la siguiente función:
+
+``` javascript
+/**
+ * Sets an action callback that will be executed every time a
+ * new request is received.
+ *
+ * @param {callback} callback to be executed on request.
+ */
+RestServer.prototype.setActionCallback = function(callback) {
+  this.callback = callback;
+}
+```
+
+En la definición del punto de entrada se mostrará como asociamos el servidor REST con el servidor WebSocket mediante esta callback, de tal manera que cada petición a la API RESTful sea comunicada a todos los clientes de WebSocket.
+
+### Función `start`
+La última función por definir es la función `start` cuya función es arrancar el servidor (ponerlo a escuchar peticiones) en el puerto especificado anteriormente. El código de la función es el siguiente:
+
+``` javascript
+/**
+ * Starts the server using the specified port.
+ */
+RestServer.prototype.start = function() {
+  this.server.listen(REST_PORT, function() {
+    console.log('Rest server listening on port %d', REST_PORT);
+  });
+}
+```
+
+Como paso final, añadiremos la siguiente linea al final del fichero para exportar el objeto `RestServer` y poder usarlo en otros ficheros:
+
+``` javascript
+module.exports = RestServer;
+```
+
+### Validación de una dirección
+La ruta `GET /user/:token/move/:direction` hacía uso de una función denominada `isValidDirection`. Esta es la encargada de garantizar que el valor de una dirección recibida esté entre los valores esperados. Su código puede ser visto a continuación, y el mismo ha de ser incluido al final del fichero:
+
+``` javascript
+/**
+ * Checks if a given direction value is valid.
+ *
+ * @param {direction} the direction value to be checked.
+ * @return whether the received direction is valid or not.
+ */
+function isValidDirection(direction) {
+  return ['down', 'left', 'right', 'up'].indexOf(direction) != -1;
+}
+```
+
+El funcionamiento es muy sencillo. Generamos un _array_ con los valores posibles y seleccionamos el índice en el que se encuentra la dirección recibida. De no existir, la función devolvería `false` y en caso contrario, `true`.
 
 ### Código completo
 
