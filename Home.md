@@ -5,3 +5,4 @@ Bienvenido al wiki de 4fun-server. Los siguientes enlaces te redirigirán a los 
 [![Node.js logo](http://davidmogar.com/uploads/github/4fun/wiki/websockets.png)](https://github.com/davidmogar/4fun-server/wiki/Servidor-WebSocket)
 [![Node.js logo](http://davidmogar.com/uploads/github/4fun/wiki/restful.png)](https://github.com/davidmogar/4fun-server/wiki/Servidor-REST)
 [![Node.js logo](http://davidmogar.com/uploads/github/4fun/wiki/entrypoint.png)](https://github.com/davidmogar/4fun-server/wiki/Punto-de-entrada)
+[![Node.js logo](http://davidmogar.com/uploads/github/4fun/wiki/nodejs.png)](https://github.com/davidmogar/4fun-server/wiki/Ejecuci%C3%B3n)
