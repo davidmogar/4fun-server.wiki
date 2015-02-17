@@ -155,9 +155,9 @@ this.server.get('/user/:name', function(req, res, next) {
   /* Set timeout for the token. Will be valid for 3600 seconds */
   setTimeout(function() { self.removeToken(token); }, 3600000);
 
-  var answer = { action: 'connect', name: name, token: token, expiresIn: 3600};
-  res.send(answer);
-  self.callback(answer);
+  var data = { action: 'connect', name: name, token: token, expiresIn: 3600};
+  res.send(data);
+  self.callback(data);
 
   return next();
 });
@@ -165,7 +165,7 @@ this.server.get('/user/:name', function(req, res, next) {
 
 Al recibir la petición se genera un nuevo _token_ usando la librería importada anteriormente y seguidamente se almacena en la lista de _tokens_. Añadido a esto, se define un _timeout_, el cual ejecutará una función encargada de eliminar el _token_ de la lista transcurridos transcurridos 3600 segundos.
 
-Finalmente, se crea un JSON con la respuesta para el cliente y se envía mediante la función `res.send(answer)`.. En cuanto a la linea `self.callback(answer)`, dejaremos la misma para ser explicada más adelante.
+Finalmente, se crea un JSON con la respuesta para el cliente y se envía mediante la función `res.send(data)`. En cuanto a la linea `self.callback(data)`, dejaremos la misma para ser explicada más adelante.
 
 #### `GET /user/:token/move/:direction`
 La dirección de movimiento de un jugador se controlará por medio de esta ruta, la cual espera recibir un _token_ y una dirección valida.
@@ -181,9 +181,9 @@ this.server.get('/user/:token/move/:direction', function(req, res, next) {
 
   return self.managedTokenValidation(req, res, next, function() {
     if (isValidDirection(direction)) {
-      var answer = { token: token, action: 'move', direction: direction };
-      res.send(answer);
-      self.callback(answer);
+      var data = { token: token, action: 'move', direction: direction };
+      res.send(data);
+      self.callback(data);
     } else {
       res.send(400, { token: token, error: "That is not a valid" +
               " direction. Directions supported are" + 
@@ -208,9 +208,9 @@ this.server.get('/user/:token/stop', function(req, res, next) {
   var token = req.params.token;
 
   return self.managedTokenValidation(req, res, next, function() {
-    var answer = { token: token, action: 'stop' };
-    res.send(answer);
-    self.callback(answer);
+    var data = { token: token, action: 'stop' };
+    res.send(data);
+    self.callback(data);
   });
 });
 ```
@@ -234,9 +234,9 @@ this.server.post('/user/:token/say', function(req, res, next) {
   var message = req.params.message;
 
   return self.managedTokenValidation(req, res, next, function() {
-    var answer = { token: token, action: 'say', message: message };
-    res.send(answer);
-    self.callback(answer);
+    var data = { token: token, action: 'say', message: message };
+    res.send(data);
+    self.callback(data);
   });
 });
 ```
@@ -354,9 +354,9 @@ RestServer.prototype.createRoutes = function() {
     /* Set timeout for the token. Will be valid for 3600 seconds */
     setTimeout(function() { self.removeToken(token); }, 3600000);
 
-    var answer = { action: 'connect', name: name, token: token, expiresIn: 3600};
-    res.send(answer);
-    self.callback(answer);
+    var data = { action: 'connect', name: name, token: token, expiresIn: 3600};
+    res.send(data);
+    self.callback(data);
 
     return next();
   });
@@ -371,9 +371,9 @@ RestServer.prototype.createRoutes = function() {
 
     return self.managedTokenValidation(req, res, next, function() {
       if (isValidDirection(direction)) {
-        var answer = { token: token, action: 'move', direction: direction };
-        res.send(answer);
-        self.callback(answer);
+        var data = { token: token, action: 'move', direction: direction };
+        res.send(data);
+        self.callback(data);
       } else {
         res.send(400, { token: token, error: "That is not a valid" +
                 " direction. Directions supported are" + 
@@ -390,9 +390,9 @@ RestServer.prototype.createRoutes = function() {
     var message = req.params.message;
 
     return self.managedTokenValidation(req, res, next, function() {
-      var answer = { token: token, action: 'say', message: message };
-      res.send(answer);
-      self.callback(answer);
+      var data = { token: token, action: 'say', message: message };
+      res.send(data);
+      self.callback(data);
     });
   });
 
@@ -403,9 +403,9 @@ RestServer.prototype.createRoutes = function() {
     var token = req.params.token;
 
     return self.managedTokenValidation(req, res, next, function() {
-      var answer = { token: token, action: 'stop' };
-      res.send(answer);
-      self.callback(answer);
+      var data = { token: token, action: 'stop' };
+      res.send(data);
+      self.callback(data);
     });
   });
 }
