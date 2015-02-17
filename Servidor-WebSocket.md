@@ -62,7 +62,7 @@ WebSocketServer.prototype.start = function() {
 }
 ```
 
-La primera línea de este código, `var self = this` define una variable con el contexto de la función, para que podamos acceder al mismo. Posteriormente se crea el servidor usando el puerto definido anteriormente y una función _callback _que imprimirá un mensaje de éxito una vez se arranque.
+La primera línea de este código, `var self = this` define una variable con el contexto de la función, para que podamos acceder al mismo. Posteriormente se crea el servidor usando el puerto definido anteriormente y una función _callback_ que imprimirá un mensaje de éxito una vez se arranque.
 
 Ahora que ya tenemos el servidor, definiremos _listeners_ para los eventos `connection`, `close` y `error`. Haremos esto insertando el siguiente código justo después de la creación del servidor:
 
