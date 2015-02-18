@@ -56,7 +56,7 @@ La parte crucial de este fichero está definida en la función `start`. En la mi
 WebSocketServer.prototype.start = function() {
   var self = this;
 
-  this.wss = new ws({ port: WS_PORT}), function() {
+  this.wss = new ws({ port: WS_PORT}, function() {
     console.log('Websocket server listening on port %d', WS_PORT);
   });
 }
