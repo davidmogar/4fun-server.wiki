@@ -68,4 +68,4 @@ Nuevamente, este módulo fue descartado por presentar muchos problemas en su có
 * Errores en la generación del fichero `wsdl`.
 * Escaso control en los nombres de los datos retornados. A no ser que se usen tipos complejos, todos los datos se identifican por el nombre `return`.
 
-Estos y algunos problemas más intentaron ser resueltos _parcheando_ el código de Github. sin embargo, dado el escaso margen temporal para finalizar el proyecto, se decidió prescindir de SOAP.
+Estos y algunos problemas más intentaron ser resueltos _parcheando_ el código de GitHub. sin embargo, dado el escaso margen temporal para finalizar el proyecto, se decidió prescindir de SOAP.
