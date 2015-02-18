@@ -119,7 +119,7 @@ var WebSocketServer = function() {
 WebSocketServer.prototype.start = function() {
   var self = this;
 
-  this.wss = new ws({ port: WS_PORT}), function() {
+  this.wss = new ws({ port: WS_PORT}, function() {
     console.log('Websocket server listening on port %d', WS_PORT);
   });
 
