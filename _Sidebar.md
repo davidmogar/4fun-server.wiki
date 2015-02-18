@@ -7,3 +7,4 @@
 * [Servidor REST](https://github.com/davidmogar/4fun-server/wiki/Servidor-REST)
 * [Punto de entrada](https://github.com/davidmogar/4fun-server/wiki/Punto-de-entrada)
 * [Ejecución](https://github.com/davidmogar/4fun-server/wiki/Ejecuci%C3%B3n)
+* [Apéndice: SOAP](https://github.com/davidmogar/4fun-server/wiki/Ap%C3%A9ndice:-SOAP)
