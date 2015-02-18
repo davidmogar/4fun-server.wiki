@@ -63,9 +63,9 @@ var soapService = soapServer.addService('testService', new MyTestService());
 soapServer.listen(1337, '127.0.0.1');
 ```
 
-Nuevamente, este módulo fue descartado por presentar muchos problemas en su código. Entre los identificados están los siguientes:
+Nuevamente, este módulo fue descartado por presentar muchos problemas en su código, entre los cuales están los siguientes:
 * Namespaces _hardcodeados_ que hace que el consumo del servicio desde otros clientes sea extremadamente difícil.
 * Errores en la generación del fichero `wsdl`.
 * Escaso control en los nombres de los datos retornados. A no ser que se usen tipos complejos, todos los datos se identifican por el nombre `return`.
 
-Estos y algunos problemas más intentaron ser resueltos _parcheando_ el código de GitHub. sin embargo, dado el escaso margen temporal para finalizar el proyecto, se decidió prescindir de SOAP.
+Estos y algunos problemas más intentaron ser resueltos _parcheando_ el código de GitHub. Sin embargo, dado el escaso margen temporal para finalizar el proyecto, se decidió prescindir de SOAP.
