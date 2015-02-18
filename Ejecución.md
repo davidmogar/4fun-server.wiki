@@ -7,7 +7,7 @@ Arrancar el servidor es tan sencillo como ejecutar el comando `node` sobre nuest
 
 ```
 $ cd ~/4fun
-$ node lib/index.js
+$ nodejs lib/index.js
 ```
 
 Si todo ha ido bien, la aplicación mostrará dos lineas indicando que los servidores están escuchando, y ya podremos mandar peticiones a los mismos.
