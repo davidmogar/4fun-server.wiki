@@ -5,7 +5,7 @@ El servidor REST, a diferencia de el desarrollado para la parte de WebSockets, t
 * `POST /user/:token/say`
 
 ## rest-server.js
-![REST logo](http://davidmogar.com/uploads/github/4fun/wiki/restful.png)
+![REST logo](http://davidmogar.leakedbits.com/uploads/github/4fun/wiki/restful.png)
 
 Antes de definir las rutas, al igual que en la definición del servidor WebSocket, deberémos crear un fichero de texto en la carpeta `lib`de la aplicación:
 
